@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Своя лавка</title>
+<link rel="icon" href="assets/icons/kiosk.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap">
+  <button id="openProfile" type="button" aria-haspopup="dialog" onclick="openProfile()">
+    <img class="sprite logo" src="assets/icons/kiosk.png" alt=""> <span id="brandName">Своя лавка</span>
+  </button>
+  <span id="day"></span>
+  <button id="openAchievements" type="button" aria-haspopup="dialog" onclick="openAchievementList()">Достижения</button>
+</div></header>
+<main class="wrap">
+<div class="scene">
+  <details id="stagePanel">
+    <summary><span id="stageTitle">Этапы развития</span><strong id="stageCurrent"></strong></summary>
+    <div id="growth"></div>
+  </details>
+  <div id="market">
+    <svg viewBox="0 0 600 264" id="street" role="img" aria-label="Лавка и покупатели"></svg>
+    <div id="marketControls">
+      <button id="shopSign" type="button" aria-haspopup="dialog" onclick="openProfile()">Своя лавка</button>
+      <div id="counter"></div>
+      <div id="shopBalance" class="queue">
+        <img class="sprite" src="assets/icons/coin.png" alt="">
+        <div><small>Баланс лавки</small><strong id="balanceAmount"></strong></div>
+      </div>
+    </div>
+  </div>
+  <div id="shelf" aria-label="Быстрая закупка"></div>
+  <div id="actions">
+    <button id="finishDay" class="primary" type="button"><img class="sprite play-icon" src="assets/icons/play.png" alt=""> Завершить день</button>
+  </div>
+</div>
+<p id="message" role="status">Облачко показывает заказ покупателя. Нажми на товар под витриной, чтобы пополнить запас.</p>
+<nav aria-label="Учёт"><button onclick="page(0)">Склад</button><button onclick="page(1)">Операции</button></nav>
+<section id="filters"></section><div id="results"></div>
+<section id="demand"></section>
+</main>
+<dialog id="playerProfile" aria-labelledby="profileTitle">
+  <div class="auto-head">
+    <div><small>Профиль игрока</small><h2 id="profileTitle"></h2></div>
+    <button class="auto-close" type="button" aria-label="Закрыть профиль" onclick="el('playerProfile').close()">×</button>
+  </div>
+  <button id="editName" type="button" aria-haspopup="dialog" onclick="openRename()">Изменить название</button>
+  <section id="progressProfile" aria-labelledby="statsTitle">
+    <div class="personal-wallet">
+      <div><h3>Личные деньги</h3><strong id="personalBalance"></strong></div>
+      <form id="withdrawForm" onsubmit="take(event)">
+        <span id="withdrawLimit"></span>
+        <div id="withdrawControls"></div>
+        <output id="withdrawResult" aria-live="polite"></output>
+      </form>
+    </div>
+    <h3 id="statsTitle">Статистика</h3>
+    <dl id="profileStats"></dl>
+  </section>
+  <div class="profile-actions">
+    <button type="button" onclick="openTraining()">Обучение</button>
+    <button type="button" onclick="el('resetGame').showModal()">Сбросить прогресс</button>
+  </div>
+</dialog>
+<dialog id="trainingMenu" aria-labelledby="trainingTitle">
+  <h2 id="trainingTitle">Обучение</h2>
+  <div class="training-options">
+    <button type="button" onclick="el('trainingMenu').close();el('playerProfile').close();startGuide()">Основы торговли</button>
+    <button type="button" id="replayStages" onclick="openStageGuide()">Этапы развития</button>
+    <button type="button" onclick="el('trainingMenu').close()">Закрыть</button>
+  </div>
+</dialog>
+<dialog id="stageGuide" aria-labelledby="stageLessonTitle">
+  <div class="auto-head">
+    <div><small id="stageLessonStep"></small><h2 id="stageLessonTitle"></h2></div>
+    <button class="auto-close" type="button" aria-label="Закрыть урок" onclick="el('stageGuide').close()">×</button>
+  </div>
+  <div class="progress-track" id="stageLessonProgress" aria-hidden="true"></div>
+  <p id="stageLessonHint" aria-live="polite"></p>
+  <div class="stage-guide-actions">
+    <button type="button" id="stageLessonBack" onclick="showStageLesson(stageLesson-1)">← Назад</button>
+    <button type="button" class="yellow" id="stageLessonNext" onclick="advanceStageLesson()">Дальше</button>
+  </div>
+</dialog>
+<dialog id="renameDialog" aria-labelledby="renameTitle">
+  <h2 id="renameTitle">Название лавки</h2>
+  <form id="shopNameForm" novalidate onsubmit="renameShop(event)" oninput="el('nameError').textContent=''">
+    <label for="shopName" class="visually-hidden">Новое название лавки</label>
+    <div class="rename-controls">
+      <input id="shopName" maxlength="24" autocomplete="off" placeholder="Например, Добрый хлеб" autofocus required>
+      <button class="yellow" type="submit">Сохранить</button>
+      <button type="button" onclick="el('renameDialog').close()">Отмена</button>
+    </div>
+    <p id="nameError" role="alert"></p>
+  </form>
+</dialog>
+<dialog id="achievementDialog" aria-labelledby="achievementTitle">
+  <div class="auto-head">
+    <div><small id="achievementCount"></small><h2 id="achievementTitle">Достижения</h2></div>
+    <button class="auto-close" type="button" aria-label="Закрыть достижения" onclick="el('achievementDialog').close()">×</button>
+  </div>
+  <ul id="achievements"></ul>
+</dialog>
+<dialog id="celebration" aria-labelledby="celebrationTitle">
+  <div id="confetti" aria-hidden="true"></div>
+  <div class="award-card">
+    <p id="celebrationLabel"></p>
+    <h2 id="celebrationTitle"></h2>
+    <ul id="celebrationList"></ul>
+    <button class="yellow" type="button" autofocus onclick="el('celebration').close()">Продолжить</button>
+  </div>
+</dialog>
+<dialog id="daySimulation" aria-labelledby="simulationTitle" aria-describedby="simulationHelp">
+  <h2 id="simulationTitle">Симуляция дней</h2>
+  <p id="simulationHelp">Подходит, чтобы проверить работу автозаказа, прогноз спроса и журнал за несколько дней. Лавки автоматически обслужат покупателей из имеющихся запасов. Автозаказ сработает для отмеченных товаров, если хватит денег.</p>
+  <form id="simulationForm" onsubmit="simulateDays(event)" oninput="el('simulationError').textContent=''">
+    <div class="simulation-period">
+      <label for="simulationDays">Количество дней</label>
+      <span id="simulationNumber"></span>
+      <small>1–28 дней</small>
+    </div>
+    <p id="simulationError" role="alert"></p>
+    <div class="simulation-actions">
+      <button type="button" onclick="el('daySimulation').close()">Отмена</button>
+      <button class="primary" type="submit">Запустить</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="autoOrder" aria-labelledby="autoTitle">
+  <div class="auto-head">
+    <div><small id="autoBranch"></small><h2 id="autoTitle">Настроить автозаказ</h2></div>
+    <button class="auto-close" type="button" aria-label="Закрыть" onclick="el('autoOrder').close()">×</button>
+  </div>
+  <form id="autoRule" onsubmit="saveRule(event)" oninput="el('ruleError').textContent=''"></form>
+</dialog>
+<dialog id="supply" aria-labelledby="supplyTitle">
+  <h2 id="supplyTitle"></h2>
+  <form id="purchase">
+    <label for="units">Партия, шт.</label><span id="supplyNumber"></span>
+    <output id="bill"></output>
+    <button class="primary">Заказать</button>
+    <button type="button" onclick="el('supply').close()">Отмена</button>
+  </form>
+</dialog>
+<dialog id="resetGame" aria-labelledby="resetTitle" aria-describedby="resetInfo">
+  <h2 id="resetTitle">Сбросить прогресс?</h2>
+  <p id="resetInfo">Ты начнёшь с первого дня с ларьком и 3 000 ₽. Название, товары, заработок, улучшения, настройки автозаказа, прогнозы и история операций исчезнут. Отменить сброс нельзя.</p>
+  <p id="resetError" role="alert"></p>
+  <form method="dialog">
+    <button autofocus>Отмена</button>
+    <button type="button" class="danger" onclick="restart()">Сбросить прогресс</button>
+  </form>
+</dialog>
+<div id="guide" hidden>
+  <div id="spot"></div>
+  <section id="coach" aria-live="polite">
+    <svg id="arrow" aria-hidden="true" viewBox="0 0 40 42"><path fill="currentColor" stroke="#181923" stroke-width="2" d="M13 1h14v18h11L20 40 2 19h11Z"/></svg>
+    <div class="guide-head"><small id="step"></small><button id="leave" onclick="finishGuide()">Пропустить</button></div>
+    <div id="progress"></div>
+    <h2 id="lesson"></h2>
+    <p id="hint"></p>
+    <div class="guide-actions">
+      <button id="back" onclick="previousLesson()">← Назад</button>
+      <button id="begin" class="yellow" onclick="nextLesson()">Попробовать</button>
+      <button id="done" class="yellow" onclick="finishGuide()">В игру</button>
+    </div>
+  </section>
+</div>
+<script src="engine.js"></script><script src="street.js"></script><script src="progress.js"></script><script src="app.js"></script>
+<script src="guide.js"></script>
+</html>
