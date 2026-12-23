@@ -1,10 +1,10 @@
-# Своя лавка
+# Фармикс
 
 [Кейс № 5](https://docs.google.com/document/d/1mamWAVy6mM_5fkAgguWahiJb82t-c_co/edit) · экономическая игра на чистом JavaScript.
 
 ![Ларёк](screenshots/shop.png)
 
-[Автозаказ](screenshots/forecast.png) · [Журнал](screenshots/ledger.png) · [Телефон](screenshots/mobile.png) · [Меню фильтров](screenshots/menu.png) · [Профиль](screenshots/profile.png) · [Достижения](screenshots/achievements.png) · [Диалог с AI](AI.md)
+[Автозаказ](screenshots/forecast.png) · [Журнал](screenshots/ledger.png) · [Телефон](screenshots/mobile.png) · [Меню фильтров](screenshots/menu.png) · [Профиль](screenshots/profile.png) · [Достижения](screenshots/achievements.png)
 
 ## Запуск
 

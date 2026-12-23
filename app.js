@@ -73,7 +73,7 @@ function restart(){
   el('message').textContent='Прогресс сброшен. Закажи первую партию товаров.'
 }
 function shopName(state=s){
-  return state.name||'Своя лавка'
+  return state.name||'Фармикс'
 }
 function renderShopName(){
   const name=shopName()
