@@ -2,9 +2,9 @@
 
 [Кейс № 5](https://docs.google.com/document/d/1mamWAVy6mM_5fkAgguWahiJb82t-c_co/edit) · экономическая игра на чистом JavaScript.
 
-![Ларёк](screenshots/shop.png)
+![Игровой интерфейс](screenshots/shop.png)
 
-[Автозаказ](screenshots/forecast.png) · [Журнал](screenshots/ledger.png) · [Телефон](screenshots/mobile.png) · [Меню фильтров](screenshots/menu.png) · [Профиль](screenshots/profile.png) · [Достижения](screenshots/achievements.png)
+[Автозаказ](screenshots/autoorder.png) · [Прогноз спроса](screenshots/forecast.png) · [Журнал](screenshots/ledger.png) · [Телефон](screenshots/mobile.png) · [Меню фильтров](screenshots/menu.png) · [Профиль](screenshots/profile.png) · [Достижения](screenshots/achievements.png)
 
 ## Запуск
 
